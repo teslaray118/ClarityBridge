@@ -27,6 +27,7 @@ function nextGrade() {
     document.getElementById("gradeSection").classList.remove("hidden");
 }
 
+// ----------------------- SUBJECT SELECTION -----------------------
 function nextSubjects() {
     const grade = document.getElementById("gradeSelect").value;
     if (!grade) return alert("Select a grade");
@@ -34,34 +35,23 @@ function nextSubjects() {
     const subjectContainer = document.getElementById("subjectContainer");
     subjectContainer.innerHTML = "";
 
-    // Complete list of subjects for all levels
-    const subjects = [
-        "Mathematics",
-        "English",
-        "Integrated Science",
-        "Pre-Technical Studies",
-        "Kiswahili",
-        "Biology",
-        "Chemistry",
-        "Physics",
-        "Geography",
-        "History",
-        "C.R.E",
-        "Agriculture",
-        "Computer Studies",
-        "S.S.T",
-        "Art & Design",
-        "Business Studies",
-        "Economics",
-        "French",
-        "Music",
-        "Physical Education",
-        "Home Science"
-    ];
+    // Complete list with categories
+    const subjects = {
+        "Languages": ["English", "Kiswahili", "French"],
+        "Sciences": ["Mathematics", "Integrated Science", "Biology", "Chemistry", "Physics"],
+        "Technical": ["Pre-Technical Studies", "Computer Studies", "Home Science", "Agriculture"],
+        "Humanities": ["History", "Geography", "C.R.E", "S.S.T", "Economics", "Business Studies"],
+        "Arts & Sports": ["Art & Design", "Music", "Physical Education"]
+    };
 
-    subjects.forEach(sub => {
-        subjectContainer.innerHTML += `<label><input type="checkbox" value="${sub}"> ${sub}</label>`;
-    });
+    for (let category in subjects) {
+        const catDiv = document.createElement("div");
+        catDiv.innerHTML = `<h3>${category}</h3>`;
+        subjects[category].forEach(sub => {
+            catDiv.innerHTML += `<label><input type="checkbox" value="${sub}"> ${sub}</label>`;
+        });
+        subjectContainer.appendChild(catDiv);
+    }
 
     document.getElementById("gradeSection").classList.add("hidden");
     document.getElementById("subjectSection").classList.remove("hidden");
@@ -94,40 +84,64 @@ function renderDashboard() {
     const dashboard = document.getElementById("dashboard");
     dashboard.innerHTML = "";
 
+    // Categorize subjects in dashboard
+    const categories = {
+        "Languages": [],
+        "Sciences": [],
+        "Technical": [],
+        "Humanities": [],
+        "Arts & Sports": []
+    };
+
     for (let subject in subjectsData) {
-        const info = subjectsData[subject];
-        const avg = calculateAverage(info.scores);
-        const progress = info.target ? Math.min((avg / info.target) * 100, 100) : 0;
+        if (["English", "Kiswahili", "French"].includes(subject)) categories["Languages"].push(subject);
+        else if (["Mathematics","Integrated Science","Biology","Chemistry","Physics"].includes(subject)) categories["Sciences"].push(subject);
+        else if (["Pre-Technical Studies","Computer Studies","Home Science","Agriculture"].includes(subject)) categories["Technical"].push(subject);
+        else if (["History","Geography","C.R.E","S.S.T","Economics","Business Studies"].includes(subject)) categories["Humanities"].push(subject);
+        else if (["Art & Design","Music","Physical Education"].includes(subject)) categories["Arts & Sports"].push(subject);
+    }
 
-        const card = document.createElement("div");
-        card.className = "card";
+    for (let category in categories) {
+        if (categories[category].length === 0) continue;
 
-        card.innerHTML = `
-            <h3>${subject}</h3>
-            <p>Average Score: ${avg}%</p>
-            <p>Target: ${info.target}%</p>
+        const catDiv = document.createElement("div");
+        catDiv.innerHTML = `<h2>${category}</h2>`;
+        dashboard.appendChild(catDiv);
 
-            <div class="input-row">
-                <input type="number" placeholder="Add Score" id="score-${subject}">
-                <button onclick="addScore('${subject}')">Add</button>
-            </div>
+        categories[category].forEach(sub => {
+            const info = subjectsData[sub];
+            const avg = calculateAverage(info.scores);
+            const progress = info.target ? Math.min((avg / info.target) * 100, 100) : 0;
 
-            <div class="input-row">
-                <input type="number" placeholder="Set Target" id="target-${subject}">
-                <button onclick="setTarget('${subject}')">Set</button>
-            </div>
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <h3>${sub}</h3>
+                <p>Average Score: ${avg}%</p>
+                <p>Target: ${info.target}%</p>
 
-            <div class="progress-bar">
-                <div class="progress-fill" style="width:${progress}%"></div>
-            </div>
-            <p>Progress Toward Target: ${progress.toFixed(1)}%</p>
-            <p>Insight: ${generateInsight(info.scores, info.target)}</p>
-        `;
+                <div class="input-row">
+                    <input type="number" placeholder="Add Score" id="score-${sub}">
+                    <button onclick="addScore('${sub}')">Add</button>
+                </div>
 
-        dashboard.appendChild(card);
+                <div class="input-row">
+                    <input type="number" placeholder="Set Target" id="target-${sub}">
+                    <button onclick="setTarget('${sub}')">Set</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:${progress}%"></div>
+                </div>
+                <p>Progress Toward Target: ${progress.toFixed(1)}%</p>
+                <p>Insight: ${generateInsight(info.scores, info.target)}</p>
+            `;
+            dashboard.appendChild(card);
+        });
     }
 }
 
+// ----------------------- UTILITY -----------------------
 function addScore(subject) {
     const input = document.getElementById(`score-${subject}`);
     const value = parseFloat(input.value);
@@ -170,6 +184,4 @@ function resetAll() {
     location.reload();
 }
 
-if (subjectsData) {
-    showDashboard();
-}
+if (subjectsData) showDashboard();
