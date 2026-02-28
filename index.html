@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClarityBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>ClarityBridge</h1>
+    <p class="subtitle">Track Progress. Reduce Pressure.</p>
+
+    <!-- STEP 1: Region Selector -->
+    <div id="regionSection">
+        <h2>Select Your Region</h2>
+        <select id="regionSelect">
+            <option value="">--Select Region--</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Uganda">Uganda</option>
+            <option value="Tanzania">Tanzania</option>
+            <option value="Other">Other</option>
+        </select>
+        <button onclick="nextEducation()">Next</button>
+    </div>
+
+    <!-- STEP 2: Education Level -->
+    <div id="educationSection" class="hidden">
+        <h2>Select Your Education Level</h2>
+        <select id="educationSelect">
+            <option value="">--Select Level--</option>
+            <option value="Junior School">Junior School</option>
+            <option value="High School">High School</option>
+            <option value="College">College</option>
+        </select>
+        <button onclick="nextGrade()">Next</button>
+    </div>
+
+    <!-- STEP 3: Grade Selector -->
+    <div id="gradeSection" class="hidden">
+        <h2>Select Your Grade</h2>
+        <select id="gradeSelect">
+            <option value="">--Select Grade--</option>
+        </select>
+        <button onclick="nextSubjects()">Next</button>
+    </div>
+
+    <!-- STEP 4: Subject Selection -->
+    <div id="subjectSection" class="hidden">
+        <h2>Select Your Subjects</h2>
+        <div id="subjectContainer"></div>
+        <button onclick="initializeSubjects()">Go to Dashboard</button>
+    </div>
+
+    <!-- STEP 5: Dashboard -->
+    <div id="dashboardSection" class="hidden">
+        <h2>Your Dashboard</h2>
+        <div id="dashboard"></div>
+        <button class="resetBtn" onclick="resetAll()">Reset All</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

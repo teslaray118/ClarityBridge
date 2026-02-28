@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+select, input[type=number] {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 10px auto;
+}
+
+button {
+    padding: 10px 15px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    display: block;
+    margin: 15px auto;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #334155;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #22c55e;
+}
+
+.resetBtn {
+    margin-top: 20px;
+    background: #ef4444;
+}
+
+.resetBtn:hover {
+    background: #dc2626;
+}
